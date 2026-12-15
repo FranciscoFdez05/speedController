@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Opciones de speedController</title>
+    <link rel="icon" href="icons/icon48.png">
+    <link rel="stylesheet" href="options.css">
+    <script src="options.js" defer></script>
+  </head>
+  <body>
+    <header class="header">
+      <img src="icons/icon48.png" alt="" width="32" height="32">
+      <h1>Opciones de speedController</h1>
+    </header>
+
+    <main>
+      <section aria-labelledby="shortcutsTitle">
+        <h2 id="shortcutsTitle">Atajos de teclado</h2>
+        <p id="shortcutsHint" class="hint">
+          Haz clic en una tecla y pulsa la nueva. Retroceso o Supr dejan la acción sin atajo.
+        </p>
+        <div id="shortcutList" class="shortcutList"></div>
+      </section>
+
+      <section aria-labelledby="playbackTitle">
+        <h2 id="playbackTitle">Reproducción</h2>
+        <label class="switchRow">
+          <span>Corregir el tono <small>Evita que las voces suenen más agudas o más graves al cambiar la velocidad</small></span>
+          <input id="preservePitchSwitch" type="checkbox" role="switch">
+        </label>
+        <label class="switchRow">
+          <span>Usar la misma velocidad en todos los sitios <small>Sustituye a la velocidad recordada de cada sitio</small></span>
+          <input id="globalSpeedSwitch" type="checkbox" role="switch">
+        </label>
+      </section>
+    </main>
+
+    <footer>
+      <button type="button" id="resetButton">Restablecer valores por defecto</button>
+      <p id="statusMessage" role="status"></p>
+    </footer>
+
+    <template id="shortcutTemplate">
+      <label class="shortcutRow">
+        <span class="shortcutName"></span>
+        <input class="shortcutInput" type="text" readonly autocomplete="off" spellcheck="false" aria-describedby="shortcutsHint">
+      </label>
+    </template>
+  </body>
+</html>
